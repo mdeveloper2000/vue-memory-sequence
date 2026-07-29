@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>    
+    <link rel="stylesheet" href="styles.css">    
+    <title>Vue Memory Sequence</title>
+</head>
+
+<body>
+
+    <div id="app">
+        <div class="row">
+            <div class="circle">
+                <div ref="green" class="square top-left" @click="selectLight('green')"></div>
+                <div ref="red" class="square top-right" @click="selectLight('red')"></div>                
+                <div ref="yellow" class="square bottom-left" @click="selectLight('yellow')"></div>
+                <div ref="blue" class="square bottom-right" @click="selectLight('blue')"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div>                
+                <div>
+                    <h1>Vue Memory Sequence</h1>
+                    <fieldset>
+                        <legend>Configurações</legend>
+                        <label>                        
+                            <input type="checkbox" v-model="isSoundEnabled"> <span>{{isSoundEnabled ? "Som ligado" : "Som desligado" }}</span>
+                        </label>
+                        <label>                        
+                            <input type="checkbox" v-model="allowRankingUpdate"> <span>{{allowRankingUpdate ? "Atualizar ranking" : "Não atualizar ranking" }}</span>
+                        </label>
+                    </fieldset>                    
+                    <button class="button" @click="startGame" :disabled="isGameRunning">
+                        Iniciar jogo
+                    </button>
+                    <div class="messages info">Pontos: {{score}}</div>
+                    <div class="messages info" v-if="messages" :class="{error: messages === 'Game Over'}">{{messages}}</div>
+                    <button class="button" @click="repeatLastSequence" :disabled="messages !== 'Game Over'" :title="lastSequenceTitle">
+                        Mostrar sequência
+                    </button>
+                    <div ref="replay" class="replay-area"></div>
+                </div>
+                <div>
+                    <h1>Recordistas</h1>
+                    <ol>
+                        <li class="messages records" v-for="(player, index) in leaderboard" :style="{ backgroundColor: leaderboardRanks[index] || leaderboardRanks.default }">
+                            <div>
+                                <span>{{player.name}}</span>
+                                <span>{{player.score}}</span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
